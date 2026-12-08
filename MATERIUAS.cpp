@@ -200,3 +200,121 @@ int main() {
 
     return 0;
 }
+.......NO.1.......
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long belanja;
+    char member;
+
+    if (!(cin >> belanja >> member)) {
+        return 0;
+    }
+
+    if (belanja < 0 || belanja > 100000000) {
+        cout << "INVALID_AMOUNT" << endl;
+        return 0;
+    }
+
+    if (member != 'G' && member != 'S' && member != 'B' && member != 'N') {
+        cout << "INVALID_MEMBER" << endl;
+        return 0;
+    }
+
+    int diskon = 0;
+
+    if (member == 'G') {
+        if (belanja >= 500000) {
+            diskon = 20;
+        } else {
+            diskon = 10;
+        }
+    } else if (member == 'S') {
+        if (belanja >= 500000) {
+            diskon = 15;
+        } else {
+            diskon = 5;
+        }
+    } else if (member == 'B') {
+        if (belanja >= 500000) {
+            diskon = 5;
+        } else {
+            diskon = 0;
+        }
+    } else if (member == 'N') {
+        diskon = 0;
+    }
+
+    long long potongan = (belanja * diskon) / 100;
+    long long totalAkhir = belanja - potongan;
+
+    cout << totalAkhir << endl;
+
+    return 0;
+}
+
+
+
+...NO. 3....
+ #include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> nilai;
+    int x;
+
+    // Membaca seluruh N input sampai EOF
+    while (cin >> x) {
+        if (x < 0 || x > 100) {
+            cout << "INVALID_INPUT" << endl;
+            return 0;
+        }
+        nilai.push_back(x);
+    }
+
+    if (nilai.empty()) {
+        return 0;
+    }
+
+    int maks = nilai[0];
+    int minVal = nilai[0];
+    int jumlahLulus = 0;
+    long long total = 0;
+
+    for (int i = 0; i < (int)nilai.size(); i++) {
+        if (nilai[i] > maks) {
+            maks = nilai[i];
+        }
+        if (nilai[i] < minVal) {
+            minVal = nilai[i];
+        }
+        if (nilai[i] >= 70) {
+            jumlahLulus++;
+        }
+        total += nilai[i];
+    }
+
+    double rataRata = (double)total / nilai.size();
+
+    cout << "Max: " << maks << endl;
+    cout << "Min: " << minVal << endl;
+    cout << "Lulus: " << jumlahLulus << endl;
+    cout << "Diatas Rata-rata:";
+
+    bool adaDiatasRataRata = false;
+    for (int i = 0; i < (int)nilai.size(); i++) {
+        if (nilai[i] > rataRata) {
+            cout << " " << nilai[i];
+            adaDiatasRataRata = true;
+        }
+    }
+
+    if (!adaDiatasRataRata) {
+        cout << " NONE";
+    }
+    cout << endl;
+
+    return 0;
+}
